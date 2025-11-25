@@ -1,0 +1,374 @@
+/* addrecord-modal.css - Simplified */
+
+/* Add Record Modal Overlay */
+.addrecord-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    padding: 20px;
+}
+
+.addrecord-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Add Record Modal Container */
+.addrecord-modal {
+    background: #fff;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    transform: translateY(-20px) scale(0.95);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.addrecord-modal-overlay.show .addrecord-modal {
+    transform: translateY(0) scale(1);
+}
+
+/* Add Record Modal Header */
+.addrecord-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.addrecord-modal-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.addrecord-modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border-radius: 6px;
+}
+
+.addrecord-modal-close:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+/* Add Record Modal Body */
+.addrecord-modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Form */
+.addrecord-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.addrecord-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.addrecord-form-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.addrecord-required {
+    color: #ef4444;
+}
+
+/* Multi-Select Student Dropdown */
+.student-multiselect {
+    position: relative;
+}
+
+.student-select-display {
+    min-height: 46px;
+    padding: 10px 40px 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.student-select-display:hover {
+    border-color: #d1d5db;
+}
+
+.student-select-display.active {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.student-select-display::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.student-select-display.active::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.student-placeholder {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.student-selected-text {
+    color: #1f2937;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Student Dropdown */
+.student-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 10;
+    display: none;
+}
+
+.student-dropdown.show {
+    display: block;
+}
+
+.student-dropdown-search {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 1;
+}
+
+.student-dropdown-search input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.student-dropdown-search input:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+.student-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.student-option:hover {
+    background: #f9fafb;
+}
+
+.student-option.selected {
+    background: #eef2ff;
+}
+
+.student-option-checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    accent-color: #6366f1;
+    flex-shrink: 0;
+}
+
+.student-option-label {
+    flex: 1;
+    font-size: 14px;
+    color: #1f2937;
+    cursor: pointer;
+    user-select: none;
+}
+
+.student-check-icon {
+    position: absolute;
+    right: 12px;
+    color: #6366f1;
+    font-size: 16px;
+    display: none;
+}
+
+.student-option.selected .student-check-icon {
+    display: block;
+}
+
+.student-dropdown-footer {
+    padding: 12px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+    position: sticky;
+    bottom: 0;
+}
+
+.selected-count {
+    font-size: 13px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* Form Select */
+.addrecord-form-select {
+    padding: 10px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1f2937;
+    background: #fff;
+    transition: all 0.2s;
+    font-family: inherit;
+    width: 100%;
+    cursor: pointer;
+}
+
+.addrecord-form-select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.addrecord-form-select option:first-child {
+    color: #9ca3af;
+}
+
+/* Add Record Modal Footer */
+.addrecord-modal-footer {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+    flex-shrink: 0;
+}
+
+.addrecord-modal-btn {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-add-record {
+    background: #14b8a6;
+    color: #fff;
+}
+
+.btn-add-record:hover {
+    background: #0d9488;
+}
+
+.btn-add-record:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+}
+
+.btn-cancel-add-record {
+    background: #ef4444;
+    color: #fff;
+}
+
+.btn-cancel-add-record:hover {
+    background: #dc2626;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .addrecord-modal-overlay {
+        padding: 10px;
+    }
+    
+    .addrecord-modal {
+        max-height: 95vh;
+    }
+    
+    .addrecord-modal-header {
+        padding: 16px;
+    }
+    
+    .addrecord-modal-body {
+        padding: 16px;
+    }
+    
+    .addrecord-modal-footer {
+        padding: 16px;
+        flex-direction: column;
+    }
+    
+    .addrecord-modal-btn {
+        width: 100%;
+    }
+}
